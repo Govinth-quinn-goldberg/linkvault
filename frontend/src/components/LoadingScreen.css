@@ -1,0 +1,77 @@
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: screenFade 0.8s ease 4.2s forwards;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.loading-content h1 {
+  font-family: "DuneRise", sans-serif;
+  font-size: clamp(22px, 5vw, 48px);
+  font-weight: normal;
+  letter-spacing: 3px;
+  color: #e5e5e5;
+}
+
+.loading-content h1 span {
+  display: inline-block;
+  opacity: 0;
+  animation: letterReveal 0.4s ease forwards;
+}
+
+.loading-content p {
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-top: 25px;
+  opacity: 0;
+  animation: fadeIn 1s ease 2.5s forwards;
+}
+
+.loading-line {
+  width: 0;
+  height: 1px;
+  background: #aaa;
+  margin: 25px auto 0;
+  animation: lineExpand 1.5s ease 2.5s forwards;
+}
+
+@keyframes letterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lineExpand {
+  to {
+    width: 180px;
+  }
+}
+
+@keyframes screenFade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

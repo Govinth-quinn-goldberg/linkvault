@@ -63,7 +63,8 @@ import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
 import EmptyState from "./components/EmptyState";
 import AddLink from "./components/AddLink";
-import duneFont from "./assets/fonts/Dune_Rise.ttf";
+
+import Loadingscreen from "./components/Loadingscreen";
 
 const API_URL = "http://localhost:5000/api/bookmarks";
 
@@ -71,7 +72,7 @@ function App() {
   const [showModal, setShowModal] = useState(false);
   const [links, setLinks] = useState([]);
   const [editingLink, setEditingLink] = useState(null);
-
+  const [isLoading, setIsLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState("All Links");
   const [sortOrder, setSortOrder] = useState("newest");
 
@@ -232,7 +233,11 @@ function App() {
     setEditingLink(null);
     setShowModal(true);
   }
-
+  if (isLoading) {
+  return (
+    <Loadingscreen onFinish={() => setIsLoading(false)} />
+  );
+}
   return (
     <div className="app">
 

@@ -416,3 +416,9 @@ body {
     grid-template-columns: 1fr;
   }
 }
+.bookmark-card h3 {
+  font-family: "DuneRise", sans-serif;
+  font-weight: normal;
+  margin-bottom: 12px;
+  color: #eeeeee;
+}
