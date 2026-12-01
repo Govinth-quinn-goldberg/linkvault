@@ -1,61 +1,88 @@
 
+/* Dune Rise Font */
+
+@font-face {
+  font-family: "DuneRise";
+  src: url("Dune_Rise.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+/* Global */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090909;
+  color: #e5e5e5;
+  font-family: Arial, sans-serif;
+}
+
 /* Main layout */
 
 .app {
   display: flex;
   min-height: 100vh;
+  background: #090909;
 }
 
 .sidebar {
   width: 240px;
   flex-shrink: 0;
-  background: #111219;
+  background: #101010;
   padding: 30px 20px;
-  border-right: 1px solid #252630;
+  border-right: 1px solid #292929;
 }
 
 .main {
   flex: 1;
   min-width: 0;
+  background: #090909;
 }
 
 /* Sidebar */
 
 .logo {
-  font-size: 24px;
+  font-family: "DuneRise", sans-serif;
+  font-size: 23px;
+  font-weight: normal;
   margin-bottom: 45px;
+  color: #eeeeee;
 }
 
 .logo span {
-  color: #8b70ff;
+  color: #888888;
 }
 
 .menu-title {
-  color: #777987;
+  color: #777777;
   font-size: 11px;
   margin: 25px 0 12px;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
 }
 
 .menu-item {
   padding: 12px;
-  color: #a6a7b3;
-  border-radius: 8px;
+  color: #aaaaaa;
+  border-radius: 6px;
   margin-bottom: 5px;
   cursor: pointer;
+  transition: 0.2s;
 }
 
 .menu-item.active,
 .menu-item:hover {
-  background: #252239;
-  color: #a78bfa;
+  background: #292929;
+  color: #ffffff;
 }
 
 /* Header */
 
 .topbar {
   height: 85px;
-  border-bottom: 1px solid #252630;
+  border-bottom: 1px solid #292929;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -63,40 +90,41 @@
 }
 
 .topbar input {
-  background: #191a23;
-  border: 1px solid #30313d;
+  background: #171717;
+  border: 1px solid #383838;
   padding: 12px 16px;
-  border-radius: 8px;
+  border-radius: 7px;
   color: white;
   width: 350px;
   outline: none;
 }
 
 .topbar input:focus {
-  border-color: #8064ed;
+  border-color: #999999;
 }
 
 /* Buttons */
 
 .add-btn {
-  background: #8064ed;
-  color: white;
+  background: #dedede;
+  color: #111111;
   border: none;
   padding: 12px 20px;
-  border-radius: 8px;
+  border-radius: 7px;
   cursor: pointer;
+  transition: 0.2s;
 }
 
 .add-btn:hover {
-  background: #947cff;
+  background: #ffffff;
 }
 
 .cancel-btn {
-  background: #292a36;
+  background: #303030;
   color: white;
   border: none;
   padding: 12px 18px;
-  border-radius: 8px;
+  border-radius: 7px;
   cursor: pointer;
 }
 
@@ -107,11 +135,15 @@
 }
 
 .content h1 {
-  font-size: 30px;
+  font-family: "DuneRise", sans-serif;
+  font-size: 27px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  color: #eeeeee;
 }
 
 .subtitle {
-  color: #858694;
+  color: #858585;
   margin-top: 8px;
 }
 
@@ -129,8 +161,8 @@
 .empty-icon {
   width: 65px;
   height: 65px;
-  background: #211d36;
-  color: #a78bfa;
+  background: #252525;
+  color: #cccccc;
   border-radius: 18px;
   display: flex;
   align-items: center;
@@ -145,7 +177,7 @@
 }
 
 .empty-state p {
-  color: #858694;
+  color: #858585;
   margin-bottom: 25px;
 }
 
@@ -154,7 +186,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -162,14 +194,14 @@
 }
 
 .modal {
-  background: #171821;
-  border: 1px solid #30313d;
+  background: #171717;
+  border: 1px solid #383838;
   width: 450px;
   max-width: 90%;
   max-height: 90vh;
   overflow-y: auto;
   padding: 25px;
-  border-radius: 14px;
+  border-radius: 12px;
 }
 
 .modal-header {
@@ -181,7 +213,7 @@
 
 .modal-header button {
   background: none;
-  color: #aaa;
+  color: #aaaaaa;
   border: none;
   font-size: 25px;
   cursor: pointer;
@@ -194,14 +226,14 @@
 }
 
 .modal label {
-  color: #c5c5d0;
+  color: #cccccc;
   font-size: 13px;
 }
 
 .modal input,
 .modal textarea {
-  background: #101118;
-  border: 1px solid #30313d;
+  background: #101010;
+  border: 1px solid #383838;
   border-radius: 7px;
   padding: 12px;
   color: white;
@@ -212,7 +244,7 @@
 
 .modal input:focus,
 .modal textarea:focus {
-  border-color: #8064ed;
+  border-color: #999999;
 }
 
 .modal textarea {
@@ -227,8 +259,6 @@
   margin-top: 15px;
 }
 
-
-
 /* Bookmark cards */
 
 .bookmark-grid {
@@ -239,35 +269,47 @@
 }
 
 .bookmark-card {
-  background: #151620;
-  border: 1px solid #292a36;
-  border-radius: 12px;
+  background: #151515;
+  border: 1px solid #303030;
+  border-radius: 10px;
   padding: 22px;
+  transition: 0.2s;
+}
+
+.bookmark-card:hover {
+  border-color: #666666;
+  transform: translateY(-2px);
 }
 
 .bookmark-card h3 {
   margin-bottom: 12px;
+  color: #eeeeee;
 }
 
 .bookmark-card a {
-  color: #a78bfa;
+  color: #b5b5b5;
   font-size: 13px;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
+.bookmark-card a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
 .bookmark-card p {
-  color: #9293a0;
+  color: #929292;
   font-size: 13px;
   margin: 15px 0;
 }
 
 .bookmark-card > span {
   display: inline-block;
-  background: #292342;
-  color: #b7a5ff;
+  background: #292929;
+  color: #cccccc;
   padding: 6px 10px;
-  border-radius: 6px;
+  border-radius: 5px;
   font-size: 11px;
 }
 
@@ -279,9 +321,98 @@
 }
 
 .keywords span {
-  background: #252630;
-  color: #aaa;
+  background: #252525;
+  color: #aaaaaa;
   padding: 5px 9px;
   border-radius: 5px;
   font-size: 11px;
+}
+
+/* Bookmark actions */
+
+.bookmark-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.bookmark-actions button {
+  padding: 8px 12px;
+  border: 1px solid #383838;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  background: #242424;
+  color: #dddddd;
+  transition: 0.2s;
+}
+
+.bookmark-actions button:hover {
+  background: #393939;
+  color: white;
+}
+
+/* Favourite button */
+
+.bookmark-actions button:first-child {
+  color: #dddddd;
+}
+
+/* Delete button */
+
+.bookmark-actions button:last-child {
+  color: #aaaaaa;
+  border-color: #454545;
+}
+
+/* Sorting */
+
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+  color: #aaaaaa;
+}
+
+.sort-controls select {
+  background: #191919;
+  color: #eeeeee;
+  border: 1px solid #383838;
+  padding: 8px 12px;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+}
+
+.sort-controls select:focus {
+  border-color: #999999;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+  .bookmark-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .sidebar {
+    width: 180px;
+    padding: 20px 12px;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  .topbar {
+    padding: 0 20px;
+  }
+
+  .bookmark-grid {
+    grid-template-columns: 1fr;
+  }
 }
